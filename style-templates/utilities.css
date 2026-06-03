@@ -1,0 +1,143 @@
+/* ─── Utility Classes ───────────────────────────────────────────
+   Status colors, log levels, diff markers, animations,
+   and layout helpers.
+   ────────────────────────────────────────────────────────────── */
+
+/* ═══ Status / semantic colors ═══ */
+
+.text-ok       { color: var(--ok); }
+.text-warn     { color: var(--warn); }
+.text-err      { color: var(--err); }
+.text-muted    { color: var(--text-muted); }
+.text-accent   { color: var(--text-accent); }
+.text-positive { color: var(--ok); }
+.text-negative { color: var(--err); }
+
+/* ═══ Log level badges ═══ */
+
+.ts-c      { color: var(--text-muted); }
+.lvl-info  { color: var(--ok); }
+.lvl-warn  { color: var(--warn); }
+.lvl-err   { color: var(--err); }
+
+/* ═══ Log feed ═══ */
+
+.log-feed {
+	flex: 1;
+	overflow: hidden;
+	font-size: var(--fs-sm);
+	line-height: 1.7;
+}
+
+.log-line {
+	white-space: nowrap;
+	animation: fade-in 0.3s forwards;
+}
+
+/* ═══ Diff markers ═══ */
+
+.diff-equal  { color: var(--text-primary); }
+.diff-insert { color: var(--ok);  background: var(--overlay-ok); }
+.diff-delete { color: var(--err); background: var(--overlay-err); }
+.diff-header { color: var(--text-muted); background: rgba(15, 110, 86, 0.1); font-style: italic; }
+
+.diff-line {
+	display: flex;
+	white-space: pre;
+	min-width: fit-content;
+}
+
+.diff-gutter {
+	display: inline-block;
+	width: 40px;
+	text-align: right;
+	padding-right: var(--space-sm);
+	color: var(--border);
+	user-select: none;
+	flex-shrink: 0;
+}
+
+.diff-marker {
+	display: inline-block;
+	width: 16px;
+	text-align: center;
+	flex-shrink: 0;
+	user-select: none;
+}
+
+.diff-stats     { display: flex; gap: var(--space-md); }
+.diff-stat-add  { color: var(--ok); }
+.diff-stat-del  { color: var(--err); }
+
+/* ═══ DAG / graph nodes ═══ */
+
+.dag-svg   { width: 100%; flex: 1; display: block; }
+.dag-edge  { stroke: var(--border); stroke-width: 1.5; }
+.dag-node  { stroke-width: 2; }
+
+.dag-done    { fill: var(--bg-surface); stroke: var(--ok); }
+.dag-running { fill: var(--ok-dim);     stroke: var(--ok); }
+.dag-pending { fill: var(--bg-surface); stroke: var(--border); }
+
+.dag-pulse {
+	fill: none;
+	stroke: var(--ok);
+	stroke-width: 1.5;
+	animation: dag-pulse 2s ease-out infinite;
+}
+
+.dag-label {
+	fill: var(--text-muted);
+	font-size: 6px;
+	text-anchor: middle;
+	letter-spacing: 0.08em;
+}
+
+/* ═══ Animations ═══ */
+
+@keyframes fade-in {
+	from { opacity: 0; transform: translateY(3px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+	50% { opacity: 0; }
+}
+
+@keyframes dag-pulse {
+	0%   { r: 8;  opacity: 0.8; }
+	100% { r: 18; opacity: 0; }
+}
+
+.blink {
+	animation: blink 1.1s step-end infinite;
+}
+
+/* ═══ Grid layout overrides (react-grid-layout) ═══ */
+
+.grid-layout {
+	position: relative;
+	z-index: 2;
+}
+
+.react-grid-item.react-grid-placeholder {
+	background: rgba(29, 158, 117, 0.2) !important;
+	border: 1px dashed var(--ok-dim) !important;
+	border-radius: 0;
+}
+
+.react-grid-item > .react-resizable-handle {
+	background: none !important;
+	opacity: 0;
+	transition: opacity var(--transition);
+}
+
+.react-grid-item:hover > .react-resizable-handle {
+	opacity: 1;
+}
+
+.react-grid-item > .react-resizable-handle::after {
+	border-color: var(--ok) !important;
+	width: 8px !important;
+	height: 8px !important;
+}

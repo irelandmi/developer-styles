@@ -1,0 +1,65 @@
+/* ─── Design Tokens ─────────────────────────────────────────────
+   Clean SaaS / consumer app — light theme.
+   Maps 1:1 with tokens.css custom properties.
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+	/* ── Color: backgrounds ── */
+	--bg-root:       #f8f9fb;
+	--bg-surface:    #ffffff;
+	--bg-elevated:   #ffffff;
+
+	/* ── Color: borders ── */
+	--border:        rgba(0, 0, 0, 0.08);
+
+	/* ── Color: text ── */
+	--text-primary:  #1a1a2e;
+	--text-muted:    #6b7280;
+	--text-accent:   #4f46e5;
+
+	/* ── Color: semantic ── */
+	--ok:            #10b981;
+	--ok-dim:        #6ee7b7;
+	--warn:          #f59e0b;
+	--err:           #ef4444;
+
+	/* ── Color: translucent overlays ── */
+	--overlay-ok:    rgba(16, 185, 129, 0.10);
+	--overlay-err:   rgba(239, 68, 68, 0.08);
+	--overlay-glow:  rgba(79, 70, 229, 0.08);
+
+	/* ── Typography ── */
+	--font-mono:     "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+	--font-sans:     "Inter", system-ui, -apple-system, sans-serif;
+	--fs-base:       16px;
+	--fs-sm:         14px;
+	--fs-xs:         12px;
+	--fs-2xs:        11px;
+	--fs-3xs:        10px;
+	--fs-lg:         20px;
+	--ls-wide:       0.02em;
+	--ls-wider:      0.04em;
+
+	/* ── Spacing ── */
+	--space-xs:      4px;
+	--space-sm:      8px;
+	--space-md:      12px;
+	--space-lg:      16px;
+	--space-xl:      24px;
+	--space-2xl:     32px;
+	--space-3xl:     48px;
+
+	/* ── Borders & Radii ── */
+	--radius:        12px;
+	--radius-sm:     6px;
+	--border-width:  1px;
+
+	/* ── Shadows ── */
+	--shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.04);
+	--shadow-md:     0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+	--shadow-lg:     0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+
+	/* ── Transitions ── */
+	--transition:    0.2s;
+	--transition-fast: 0.12s;
+}

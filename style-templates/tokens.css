@@ -1,0 +1,59 @@
+/* ─── Design Tokens ─────────────────────────────────────────────
+   Terminal / cyberpunk dark theme.
+   Override these custom properties to reskin the entire UI.
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+	/* ── Color: backgrounds ── */
+	--bg-root:       #060e0a;
+	--bg-surface:    #0a1410;
+	--bg-elevated:   #0d1a14;
+
+	/* ── Color: borders ── */
+	--border:        #1d3a2a;
+
+	/* ── Color: text ── */
+	--text-primary:  #5dcaa5;
+	--text-muted:    #0f6e56;
+	--text-accent:   #1d9e75;
+
+	/* ── Color: semantic ── */
+	--ok:            #5dcaa5;
+	--ok-dim:        #1d9e75;
+	--warn:          #EF9F27;
+	--err:           #E24B4A;
+
+	/* ── Color: translucent overlays ── */
+	--overlay-ok:    rgba(29, 158, 117, 0.15);
+	--overlay-err:   rgba(226, 75, 74, 0.10);
+	--overlay-glow:  rgba(93, 202, 165, 0.25);
+
+	/* ── Typography ── */
+	--font-mono:     "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace;
+	--fs-base:       16px;
+	--fs-sm:         11px;
+	--fs-xs:         10px;
+	--fs-2xs:        9px;
+	--fs-3xs:        8px;
+	--fs-lg:         16px;
+	--ls-wide:       0.12em;
+	--ls-wider:      0.15em;
+
+	/* ── Spacing ── */
+	--space-xs:      4px;
+	--space-sm:      6px;
+	--space-md:      8px;
+	--space-lg:      10px;
+	--space-xl:      12px;
+	--space-2xl:     14px;
+	--space-3xl:     16px;
+
+	/* ── Borders & Radii ── */
+	--radius:        8px;
+	--radius-sm:     1px;
+	--border-width:  1px;
+
+	/* ── Transitions ── */
+	--transition:    0.2s;
+	--transition-fast: 0.15s;
+}

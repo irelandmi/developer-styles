@@ -1,0 +1,90 @@
+/* ─── Base / Reset ──────────────────────────────────────────────
+   Root reset, body padding, and the "terminal" container with
+   scanline + glow effects.
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+	font-family: var(--font-mono);
+	font-size: var(--fs-base);
+	background-color: var(--bg-root);
+	color: var(--text-primary);
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	margin: 0;
+	padding: var(--space-3xl);
+}
+
+/* ── Terminal container ── */
+
+.term {
+	background: var(--bg-surface);
+	border: var(--border-width) solid var(--border);
+	border-radius: var(--radius);
+	color: var(--text-primary);
+	padding: var(--space-3xl);
+	position: relative;
+	overflow: visible;
+	text-shadow: 0 0 6px var(--overlay-glow);
+}
+
+/* Scanline overlay */
+.term::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: repeating-linear-gradient(
+		to bottom,
+		rgba(93, 202, 165, 0.05) 0px,
+		rgba(93, 202, 165, 0.05) 1px,
+		transparent 1px,
+		transparent 3px
+	);
+	pointer-events: none;
+	z-index: 3;
+}
+
+/* Sweeping scan bar */
+.term::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 60px;
+	background: linear-gradient(to bottom, transparent, rgba(93, 202, 165, 0.06), transparent);
+	pointer-events: none;
+	z-index: 4;
+	animation: scan 6s linear infinite;
+}
+
+@keyframes scan {
+	from { top: -60px; }
+	to   { top: 100%; }
+}
+
+/* Ensure content sits above scanline layers */
+.term > * {
+	position: relative;
+	z-index: 2;
+}
+
+/* ── Header bar ── */
+
+.term-header {
+	display: flex;
+	justify-content: space-between;
+	font-size: var(--fs-sm);
+	color: var(--text-accent);
+	padding-bottom: var(--space-md);
+	border-bottom: var(--border-width) solid var(--border);
+	margin-bottom: var(--space-xl);
+	letter-spacing: var(--ls-wide);
+}
+
+.term-header-right {
+	display: flex;
+	align-items: center;
+	gap: var(--space-xl);
+}
