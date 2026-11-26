@@ -1,0 +1,437 @@
+/* ─── Component Styles ──────────────────────────────────────────
+   Buttons, tabs, inputs, tables, badges, KPIs, plus RTS pieces:
+   command bar, credits, power meter, radar, build queue, EVA feed.
+   ────────────────────────────────────────────────────────────── */
+
+/* ═══ Buttons ═══ */
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-sm);
+	padding: 8px 16px;
+	border: var(--border-width) solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--bg-elevated);
+	color: var(--text-primary);
+	font: inherit;
+	font-size: var(--fs-sm);
+	font-weight: 500;
+	cursor: pointer;
+	box-shadow: var(--shadow-sm);
+	transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.btn:hover { border-color: var(--text-accent); }
+
+.btn:focus-visible {
+	outline: 2px solid var(--text-accent);
+	outline-offset: 2px;
+}
+
+.btn-primary {
+	background: var(--text-accent);
+	border-color: var(--text-accent);
+	color: var(--on-accent);
+}
+
+.btn-primary:hover { background: color-mix(in srgb, var(--text-accent) 85%, white); }
+
+.btn-danger {
+	color: var(--err);
+	border-color: color-mix(in srgb, var(--err) 50%, transparent);
+}
+
+.btn:disabled {
+	opacity: 0.4;
+	cursor: default;
+	border-color: var(--border);
+}
+
+/* ═══ Tabs ═══ */
+
+.tab-bar {
+	display: flex;
+	gap: var(--space-xs);
+	border-bottom: var(--border-width) solid var(--border);
+}
+
+.tab {
+	padding: var(--space-sm) var(--space-lg);
+	margin-bottom: -1px;
+	border-bottom: 2px solid transparent;
+	color: var(--text-muted);
+	font-size: var(--fs-sm);
+	font-weight: 500;
+	cursor: pointer;
+	transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.tab:hover { color: var(--text-primary); }
+
+.tab-active {
+	color: var(--text-primary);
+	border-bottom-color: var(--text-accent);
+}
+
+/* ═══ Inputs ═══ */
+
+.input {
+	width: 100%;
+	max-width: 320px;
+	padding: 9px var(--space-md);
+	border: var(--border-width) solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--bg-root);
+	color: var(--text-primary);
+	font: inherit;
+	font-size: var(--fs-sm);
+	outline: none;
+	transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input:focus {
+	border-color: var(--text-accent);
+	box-shadow: 0 0 0 3px var(--overlay-glow);
+}
+
+.input::placeholder { color: var(--text-muted); }
+
+.input-label {
+	display: block;
+	margin-bottom: var(--space-xs);
+	color: var(--text-muted);
+	font-size: var(--fs-xs);
+	font-weight: 500;
+}
+
+/* ═══ Badges ═══ */
+
+.badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: var(--fs-xs);
+	font-weight: 500;
+}
+
+.badge-ok   { color: var(--ok);   background: var(--overlay-ok); }
+.badge-warn { color: var(--warn); background: var(--overlay-warn); }
+.badge-err  { color: var(--err);  background: var(--overlay-err); }
+
+/* ═══ Table ═══ */
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--fs-sm);
+}
+
+.table th {
+	padding: var(--space-md) var(--space-lg);
+	background: var(--bg-root);
+	border-bottom: var(--border-width) solid var(--border);
+	color: var(--text-muted);
+	font-size: var(--fs-xs);
+	font-weight: 500;
+	letter-spacing: var(--ls-wider);
+	text-align: left;
+	text-transform: uppercase;
+}
+
+.table td {
+	padding: var(--space-md) var(--space-lg);
+	border-bottom: var(--border-width) solid var(--border);
+}
+
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: var(--bg-elevated); }
+.table .num { font-variant-numeric: tabular-nums; }
+
+/* ═══ KPI ═══ */
+
+.kpi-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: var(--space-lg);
+}
+
+.kpi-label {
+	margin-bottom: var(--space-sm);
+	color: var(--text-muted);
+	font-size: var(--fs-sm);
+	font-weight: 500;
+}
+
+.kpi-value {
+	font-family: var(--font-display);
+	font-size: 34px;
+	font-weight: 700;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+.kpi-delta { margin-top: var(--space-xs); font-size: var(--fs-xs); }
+
+/* ═══ Command bar (top nav) ═══ */
+
+.command-bar {
+	display: flex;
+	align-items: center;
+	gap: var(--space-lg);
+	padding: var(--space-md) var(--space-xl);
+	background: color-mix(in srgb, var(--bg-surface) 85%, transparent);
+	border-bottom: var(--border-width) solid var(--border);
+	backdrop-filter: blur(8px);
+}
+
+.command-title {
+	font-family: var(--font-display);
+	font-size: var(--fs-lg);
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--text-accent);
+}
+
+.command-spacer { flex: 1; }
+
+/* ═══ Credits ═══ */
+
+.credits {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-sm);
+	padding: 4px var(--space-md);
+	border: var(--border-width) solid var(--border);
+	border-radius: 999px;
+	background: var(--bg-root);
+	font-family: var(--font-display);
+	font-size: var(--fs-base);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	color: var(--warn);
+}
+
+.credits::before {
+	content: '';
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--warn);
+	box-shadow: 0 0 8px var(--warn);
+}
+
+/* ═══ Power meter ═══
+   <div class="power" style="--power: 72%; --drain: 58%"></div>
+   Fill = output, marker = drain. Add .power-low when drain > output.
+*/
+
+.power {
+	--power: 50%;
+	--drain: 40%;
+	--power-tone: var(--ok);
+	position: relative;
+	width: 12px;
+	height: 180px;
+	border-radius: 999px;
+	background: linear-gradient(to top, var(--power-tone) var(--power), var(--bg-root) var(--power));
+	box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.power::after {
+	content: '';
+	position: absolute;
+	left: -5px;
+	right: -5px;
+	bottom: var(--drain);
+	height: 2px;
+	border-radius: 1px;
+	background: var(--text-primary);
+}
+
+.power-low { --power-tone: var(--err); }
+
+/* ═══ Radar ═══
+   <div class="radar"><span class="blip" style="--x:30%;--y:60%"></span></div>
+*/
+
+.radar {
+	position: relative;
+	aspect-ratio: 1;
+	width: 100%;
+	overflow: hidden;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle, transparent 0 32.5%, var(--border) 33% 33.5%, transparent 34% 65.5%, var(--border) 66% 66.5%, transparent 67%),
+		linear-gradient(var(--border), var(--border)) 50% 0 / 1px 100% no-repeat,
+		linear-gradient(var(--border), var(--border)) 0 50% / 100% 1px no-repeat,
+		radial-gradient(circle, color-mix(in srgb, var(--text-accent) 8%, var(--bg-root)), var(--bg-root) 70%);
+	box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.radar::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: conic-gradient(from 0deg, color-mix(in srgb, var(--text-accent) 35%, transparent), transparent 15%);
+	animation: radar-sweep 4s linear infinite;
+}
+
+.blip {
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--text-accent);
+	box-shadow: 0 0 6px var(--text-accent);
+}
+
+.blip-ally  { background: var(--ok);   box-shadow: 0 0 6px var(--ok); }
+.blip-enemy { background: var(--warn); box-shadow: 0 0 6px var(--warn); }
+
+/* ═══ Build queue ═══
+   <button class="build-item" style="--progress: 40%">
+     <span class="build-icon">OB</span><span class="build-name">Obelisk</span>
+   </button>
+   States: .build-ready, .build-locked. --progress drives the bar.
+*/
+
+.build-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: var(--space-sm);
+}
+
+.build-item {
+	--progress: 0%;
+	position: relative;
+	display: grid;
+	gap: var(--space-xs);
+	padding: var(--space-md);
+	border: var(--border-width) solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--bg-elevated);
+	color: var(--text-primary);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	overflow: hidden;
+	transition: border-color var(--transition-fast);
+}
+
+.build-item:hover { border-color: var(--text-accent); }
+
+.build-item::after {
+	content: '';
+	position: absolute;
+	inset: auto 0 0 0;
+	height: 3px;
+	background: linear-gradient(90deg, var(--text-accent) var(--progress), transparent var(--progress));
+}
+
+.build-icon {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: var(--radius-sm);
+	background: var(--overlay-glow);
+	color: var(--text-accent);
+	font-family: var(--font-display);
+	font-size: var(--fs-sm);
+	font-weight: 700;
+}
+
+.build-name { font-size: var(--fs-xs); font-weight: 500; }
+
+.build-meta {
+	color: var(--text-muted);
+	font-size: var(--fs-2xs);
+	font-variant-numeric: tabular-nums;
+}
+
+.build-ready { border-color: color-mix(in srgb, var(--ok) 50%, transparent); }
+.build-ready .build-icon { background: var(--overlay-ok); color: var(--ok); }
+.build-ready .build-meta { color: var(--ok); }
+
+.build-locked {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+/* ═══ EVA feed ═══
+   <ol class="eva-log"><li class="eva-warn"><time>00:14:02</time>Low power</li></ol>
+*/
+
+.eva-log {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--fs-sm);
+}
+
+.eva-log li {
+	--eva-tone: var(--text-muted);
+	display: flex;
+	align-items: center;
+	gap: var(--space-md);
+	padding: var(--space-sm) 0;
+	border-bottom: var(--border-width) solid var(--border);
+}
+
+.eva-log li:last-child { border-bottom: none; }
+
+.eva-log li::before {
+	content: '';
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--eva-tone);
+}
+
+.eva-log time {
+	order: 1;
+	margin-left: auto;
+	color: var(--text-muted);
+	font-size: var(--fs-xs);
+	font-variant-numeric: tabular-nums;
+}
+
+.eva-log .eva-ok   { --eva-tone: var(--ok); }
+.eva-log .eva-warn { --eva-tone: var(--warn); }
+.eva-log .eva-err  { --eva-tone: var(--err); }
+.eva-log .eva-err::before { box-shadow: 0 0 0 4px var(--overlay-err); }
+
+/* ═══ Stat rows ═══ */
+
+.stat-row {
+	display: flex;
+	justify-content: space-between;
+	padding: var(--space-sm) 0;
+	border-bottom: var(--border-width) solid var(--border);
+	font-size: var(--fs-sm);
+}
+
+.stat-row:last-child { border-bottom: none; }
+.stat-label { color: var(--text-muted); }
+.stat-val { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ═══ Helpers ═══ */
+
+.text-ok     { color: var(--ok); }
+.text-warn   { color: var(--warn); }
+.text-err    { color: var(--err); }
+.text-accent { color: var(--text-accent); }
+.text-muted  { color: var(--text-muted); }
+
+/* ═══ Animations ═══ */
+
+@keyframes radar-sweep { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+	.radar::before { animation: none; }
+}

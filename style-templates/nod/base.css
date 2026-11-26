@@ -1,0 +1,108 @@
+/* ─── Base / Reset ──────────────────────────────────────────────
+   Body, cards, section headings and the hazard-stripe accent.
+   Fonts: load Inter + Rajdhani from Google Fonts.
+   ────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+	font-family: var(--font-sans);
+	font-size: var(--fs-base);
+	background-color: var(--bg-root);
+	color: var(--text-primary);
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	line-height: 1.5;
+	background:
+		radial-gradient(ellipse 80% 40% at 50% 0%, var(--overlay-glow), transparent),
+		var(--bg-root);
+}
+
+/* Sweeping scan bar, ported from terminal/base.css */
+body::after {
+	content: '';
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 80px;
+	z-index: 1000;
+	pointer-events: none;
+	background: linear-gradient(to bottom, transparent, var(--overlay-glow), transparent);
+	animation: scan 6s linear infinite;
+}
+
+@keyframes scan {
+	from { transform: translateY(-80px); }
+	to   { transform: translateY(100vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body::after { display: none; }
+}
+
+::selection { background: var(--text-accent); color: var(--on-accent); }
+
+h1, h2, h3 { margin: 0; }
+
+/* ═══ Card ═══ */
+
+.card {
+	background: var(--bg-surface);
+	border: var(--border-width) solid var(--border);
+	border-radius: var(--radius);
+	padding: var(--space-xl);
+	box-shadow: var(--shadow-md);
+}
+
+/* Red top edge for highlighted / alerting cards */
+.card-hot {
+	border-top: 2px solid var(--text-accent);
+	background: linear-gradient(180deg, var(--overlay-glow), transparent 60%), var(--bg-surface);
+}
+
+.card-flush { padding: 0; overflow: hidden; }
+
+/* ═══ Section heading ═══ */
+
+.heading {
+	display: flex;
+	align-items: center;
+	gap: var(--space-sm);
+	margin-bottom: var(--space-md);
+	color: var(--text-muted);
+	font-size: var(--fs-sm);
+	font-weight: 600;
+	letter-spacing: var(--ls-wider);
+	text-transform: uppercase;
+}
+
+.heading::before {
+	content: '';
+	width: 3px;
+	height: 14px;
+	border-radius: 2px;
+	background: var(--text-accent);
+}
+
+/* ═══ Hazard stripe (thin brand accent) ═══ */
+
+.hazard {
+	height: 3px;
+	background: repeating-linear-gradient(
+		-45deg,
+		var(--text-accent) 0 6px,
+		transparent 6px 12px
+	);
+}
+
+.hazard-warn {
+	background: repeating-linear-gradient(
+		-45deg,
+		var(--warn) 0 6px,
+		transparent 6px 12px
+	);
+}

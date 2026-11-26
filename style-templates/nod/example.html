@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nod Theme Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="../components/feedback.css">
+<link rel="stylesheet" href="../components/overlays.css">
+<style>
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 300px;
+		gap: var(--space-2xl);
+		max-width: 1240px;
+		margin: 0 auto;
+		padding: var(--space-2xl) var(--space-xl);
+	}
+
+	main, aside { display: grid; gap: var(--space-2xl); align-content: start; }
+	.row { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+	.stack { display: grid; gap: var(--space-md); }
+	.split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); }
+
+	.page-title {
+		font-size: 28px;
+		font-weight: 700;
+		margin-bottom: var(--space-xs);
+	}
+
+	.subtitle { color: var(--text-muted); font-size: var(--fs-sm); }
+
+	.swatches {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+		gap: var(--space-sm);
+	}
+
+	.swatch-card {
+		overflow: hidden;
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--bg-surface);
+	}
+
+	.swatch { height: 40px; }
+	.swatch-label { padding: var(--space-xs) var(--space-sm); color: var(--text-muted); font-size: var(--fs-2xs); }
+
+	.power-wrap { display: flex; gap: var(--space-lg); align-items: flex-end; }
+	.label-row { display: flex; justify-content: space-between; margin-bottom: var(--space-xs); color: var(--text-muted); font-size: var(--fs-xs); }
+
+	@media (max-width: 860px) {
+		.layout { grid-template-columns: 1fr; padding: var(--space-xl) var(--space-lg); }
+		.split { grid-template-columns: 1fr; }
+	}
+</style>
+</head>
+<body>
+
+<header class="command-bar">
+	<span class="command-title">Nod Command</span>
+	<span class="badge badge-ok">Uplink stable</span>
+	<span class="command-spacer"></span>
+	<span class="credits">12,450</span>
+	<button class="btn" data-tooltip="Mission options" data-tooltip-pos="bottom">Menu</button>
+</header>
+<div class="hazard"></div>
+
+<div class="layout">
+	<main>
+
+		<div>
+			<h1 class="page-title">Operations</h1>
+			<p class="subtitle">Nod theme preview — command-interface flavour on the SaaS layout.</p>
+		</div>
+
+		<section>
+			<h2 class="heading">Palette</h2>
+			<div class="swatches">
+				<div class="swatch-card"><div class="swatch" style="background: var(--bg-root)"></div><div class="swatch-label">--bg-root</div></div>
+				<div class="swatch-card"><div class="swatch" style="background: var(--bg-elevated)"></div><div class="swatch-label">--bg-elevated</div></div>
+				<div class="swatch-card"><div class="swatch" style="background: var(--text-primary)"></div><div class="swatch-label">--text-primary</div></div>
+				<div class="swatch-card"><div class="swatch" style="background: var(--text-accent)"></div><div class="swatch-label">--text-accent</div></div>
+				<div class="swatch-card"><div class="swatch" style="background: var(--ok)"></div><div class="swatch-label">--ok</div></div>
+				<div class="swatch-card"><div class="swatch" style="background: var(--warn)"></div><div class="swatch-label">--warn</div></div>
+				<div class="swatch-card"><div class="swatch" style="background: var(--err)"></div><div class="swatch-label">--err</div></div>
+			</div>
+		</section>
+
+		<section>
+			<h2 class="heading">Tabs</h2>
+			<div class="tab-bar">
+				<div class="tab tab-active">Structures</div>
+				<div class="tab">Infantry</div>
+				<div class="tab">Vehicles</div>
+				<div class="tab">Aircraft</div>
+			</div>
+		</section>
+
+		<section class="split">
+			<div>
+				<h2 class="heading">Buttons</h2>
+				<div class="row">
+					<button class="btn">Default</button>
+					<button class="btn btn-primary">Deploy</button>
+					<button class="btn btn-danger">Sell</button>
+					<button class="btn" disabled>Locked</button>
+				</div>
+			</div>
+			<div>
+				<h2 class="heading">Inputs</h2>
+				<label class="input-label" for="callsign">Callsign</label>
+				<input class="input" id="callsign" placeholder="e.g. Black Hand 1">
+			</div>
+		</section>
+
+		<section>
+			<h2 class="heading">Status</h2>
+			<div class="kpi-grid">
+				<div class="card">
+					<div class="kpi-label">Units active</div>
+					<div class="kpi-value">148</div>
+					<div class="kpi-delta text-ok">+12 this wave</div>
+				</div>
+				<div class="card">
+					<div class="kpi-label">Harvest rate</div>
+					<div class="kpi-value">340/m</div>
+					<div class="kpi-delta text-ok">+8.1%</div>
+				</div>
+				<div class="card card-hot">
+					<div class="kpi-label">Losses</div>
+					<div class="kpi-value text-err">23</div>
+					<div class="kpi-delta text-err">+6 last minute</div>
+				</div>
+			</div>
+		</section>
+
+		<section>
+			<h2 class="heading">Structures</h2>
+			<div class="card card-flush">
+				<table class="table">
+					<thead><tr><th>Structure</th><th>Sector</th><th>Status</th><th>Integrity</th><th>Power</th></tr></thead>
+					<tbody>
+						<tr><td>Construction Yard</td><td>A-01</td><td><span class="badge badge-ok">Online</span></td><td class="num">100%</td><td class="num">0</td></tr>
+						<tr><td>Power Plant</td><td>A-03</td><td><span class="badge badge-ok">Online</span></td><td class="num">92%</td><td class="num text-ok">+100</td></tr>
+						<tr><td>Tiberium Refinery</td><td>B-02</td><td><span class="badge badge-warn">Damaged</span></td><td class="num">41%</td><td class="num">−40</td></tr>
+						<tr><td>Obelisk</td><td>C-07</td><td><span class="badge badge-err">Offline</span></td><td class="num">12%</td><td class="num">−150</td></tr>
+						<tr><td>Airstrip</td><td>B-05</td><td><span class="badge badge-ok">Online</span></td><td class="num">88%</td><td class="num">−30</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="split">
+			<div>
+				<h2 class="heading">EVA Feed</h2>
+				<div class="card" style="padding-block: var(--space-sm)">
+					<ol class="eva-log">
+						<li class="eva-err"><time>00:14:22</time>Base under attack</li>
+						<li class="eva-warn"><time>00:14:09</time>Low power</li>
+						<li class="eva-ok"><time>00:13:51</time>Unit ready</li>
+						<li><time>00:13:40</time>Building</li>
+						<li class="eva-ok"><time>00:13:02</time>Construction complete</li>
+						<li><time>00:12:48</time>Reinforcements have arrived</li>
+					</ol>
+				</div>
+			</div>
+			<div>
+				<h2 class="heading">Shared Components</h2>
+				<div class="stack">
+					<div class="alert alert-warn" role="alert">
+						<strong class="alert-title">Low power</strong>
+						<p>Defenses offline until output exceeds drain.</p>
+					</div>
+					<div>
+						<div class="label-row"><span>Upgrade</span><span>64%</span></div>
+						<progress class="progress" value="64" max="100">64%</progress>
+					</div>
+					<div class="row">
+						<button class="btn" popovertarget="sell-modal">Sell structure</button>
+						<details class="menu">
+							<summary class="btn">Orders ▾</summary>
+							<div class="menu-list">
+								<a class="menu-item" href="#">Attack move <span class="kbd">A</span></a>
+								<a class="menu-item" href="#">Guard <span class="kbd">G</span></a>
+								<a class="menu-item" href="#">Stop <span class="kbd">S</span></a>
+								<hr class="menu-sep">
+								<a class="menu-item menu-item-danger" href="#">Scatter <span class="kbd">X</span></a>
+							</div>
+						</details>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<aside>
+		<section>
+			<h2 class="heading">Radar</h2>
+			<div class="card">
+				<div class="radar">
+					<span class="blip blip-ally" style="--x: 42%; --y: 55%"></span>
+					<span class="blip blip-ally" style="--x: 48%; --y: 60%"></span>
+					<span class="blip" style="--x: 32%; --y: 40%"></span>
+					<span class="blip blip-enemy" style="--x: 70%; --y: 26%"></span>
+					<span class="blip blip-enemy" style="--x: 75%; --y: 32%"></span>
+				</div>
+			</div>
+		</section>
+
+		<section>
+			<h2 class="heading">Power</h2>
+			<div class="card power-wrap">
+				<div class="power" style="--power: 72%; --drain: 58%"></div>
+				<div class="power power-low" style="--power: 35%; --drain: 61%"></div>
+				<div style="flex: 1">
+					<div class="stat-row"><span class="stat-label">Output</span><span class="stat-val text-ok">720</span></div>
+					<div class="stat-row"><span class="stat-label">Drain</span><span class="stat-val">580</span></div>
+					<div class="stat-row"><span class="stat-label">Surplus</span><span class="stat-val text-ok">+140</span></div>
+				</div>
+			</div>
+		</section>
+
+		<section>
+			<h2 class="heading">Build Queue</h2>
+			<div class="build-grid">
+				<button class="build-item build-ready" style="--progress: 100%"><span class="build-icon">HN</span><span class="build-name">Hand of Nod</span><span class="build-meta">Ready</span></button>
+				<button class="build-item" style="--progress: 62%"><span class="build-icon">OB</span><span class="build-name">Obelisk</span><span class="build-meta">62% · 0:18</span></button>
+				<button class="build-item" style="--progress: 18%"><span class="build-icon">SM</span><span class="build-name">SAM Site</span><span class="build-meta">18% · 0:41</span></button>
+				<button class="build-item"><span class="build-icon">RF</span><span class="build-name">Refinery</span><span class="build-meta">$2,000</span></button>
+				<button class="build-item"><span class="build-icon">AS</span><span class="build-name">Airstrip</span><span class="build-meta">$2,000</span></button>
+				<button class="build-item build-locked" disabled><span class="build-icon">TM</span><span class="build-name">Temple</span><span class="build-meta">Requires radar</span></button>
+			</div>
+		</section>
+	</aside>
+</div>
+
+<dialog class="modal" id="sell-modal" popover aria-labelledby="sell-title">
+	<div class="modal-header">
+		<h3 class="modal-title" id="sell-title">Sell structure?</h3>
+		<button class="overlay-close" popovertarget="sell-modal" popovertargetaction="hide" aria-label="Close">×</button>
+	</div>
+	<div class="modal-body">
+		<p>Tiberium Refinery will be dismantled for <span class="text-warn">$1,000</span>. Harvesters in sector B-02 will idle.</p>
+	</div>
+	<div class="modal-footer">
+		<button class="btn" popovertarget="sell-modal" popovertargetaction="hide">Cancel</button>
+		<button class="btn btn-primary" popovertarget="sell-modal" popovertargetaction="hide">Confirm</button>
+	</div>
+</dialog>
+
+</body>
+</html>
