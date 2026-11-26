@@ -1,6 +1,8 @@
 /* ─── Design Tokens ─────────────────────────────────────────────
-   Clean SaaS / consumer app — light theme.
-   Maps 1:1 with tokens.css custom properties.
+   Clean SaaS / consumer app — light + dark.
+   Maps 1:1 with terminal/tokens.css custom properties.
+   Dark follows the OS; force either with data-theme="light|dark"
+   on <html> (or any element, to scope it).
    ────────────────────────────────────────────────────────────── */
 
 :root {
@@ -16,6 +18,7 @@
 	--text-primary:  #1a1a2e;
 	--text-muted:    #6b7280;
 	--text-accent:   #4f46e5;
+	--on-accent:     #ffffff;
 
 	/* ── Color: semantic ── */
 	--ok:            #10b981;
@@ -26,6 +29,7 @@
 	/* ── Color: translucent overlays ── */
 	--overlay-ok:    rgba(16, 185, 129, 0.10);
 	--overlay-err:   rgba(239, 68, 68, 0.08);
+	--overlay-warn:  rgba(245, 158, 11, 0.10);
 	--overlay-glow:  rgba(79, 70, 229, 0.08);
 
 	/* ── Typography ── */
@@ -62,4 +66,66 @@
 	/* ── Transitions ── */
 	--transition:    0.2s;
 	--transition-fast: 0.12s;
+}
+
+/* ── Dark ── */
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--bg-root:       #0b0d14;
+		--bg-surface:    #12151f;
+		--bg-elevated:   #191d2a;
+
+		--border:        rgba(255, 255, 255, 0.08);
+
+		--text-primary:  #e5e7eb;
+		--text-muted:    #9ca3af;
+		--text-accent:   #818cf8;
+		--on-accent:     #0b0d14;
+
+		--ok:            #34d399;
+		--ok-dim:        #059669;
+		--warn:          #fbbf24;
+		--err:           #f87171;
+
+		--overlay-ok:    rgba(52, 211, 153, 0.14);
+		--overlay-err:   rgba(248, 113, 113, 0.14);
+		--overlay-warn:  rgba(251, 191, 36, 0.14);
+		--overlay-glow:  rgba(129, 140, 248, 0.14);
+
+		--shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.3);
+		--shadow-md:     0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+		--shadow-lg:     0 8px 24px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+
+		color-scheme: dark;
+	}
+}
+
+[data-theme="dark"] {
+	--bg-root:       #0b0d14;
+	--bg-surface:    #12151f;
+	--bg-elevated:   #191d2a;
+
+	--border:        rgba(255, 255, 255, 0.08);
+
+	--text-primary:  #e5e7eb;
+	--text-muted:    #9ca3af;
+	--text-accent:   #818cf8;
+	--on-accent:     #0b0d14;
+
+	--ok:            #34d399;
+	--ok-dim:        #059669;
+	--warn:          #fbbf24;
+	--err:           #f87171;
+
+	--overlay-ok:    rgba(52, 211, 153, 0.14);
+	--overlay-err:   rgba(248, 113, 113, 0.14);
+	--overlay-warn:  rgba(251, 191, 36, 0.14);
+	--overlay-glow:  rgba(129, 140, 248, 0.14);
+
+	--shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.3);
+	--shadow-md:     0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+	--shadow-lg:     0 8px 24px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+
+	color-scheme: dark;
 }

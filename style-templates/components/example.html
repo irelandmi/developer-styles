@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shared Components Preview</title>
+<!-- Swap for ../terminal/tokens.css to preview another theme -->
+<link rel="stylesheet" href="../saas/tokens.css">
+<link rel="stylesheet" href="feedback.css">
+<link rel="stylesheet" href="overlays.css">
+<style>
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+
+	body {
+		font-family: var(--font-sans, var(--font-mono));
+		font-size: var(--fs-base);
+		background: var(--bg-root);
+		color: var(--text-primary);
+		padding: var(--space-3xl) var(--space-2xl);
+		line-height: 1.5;
+	}
+
+	.container { max-width: 900px; margin: 0 auto; }
+	section { margin-bottom: var(--space-3xl); }
+
+	h1 { font-size: 28px; font-weight: 700; margin-bottom: var(--space-xs); }
+
+	h2 {
+		font-size: var(--fs-sm);
+		font-weight: 600;
+		color: var(--text-muted);
+		text-transform: uppercase;
+		letter-spacing: var(--ls-wider);
+		margin-bottom: var(--space-md);
+	}
+
+	.subtitle {
+		color: var(--text-muted);
+		font-size: var(--fs-sm);
+		margin-bottom: var(--space-2xl);
+	}
+
+	.note {
+		color: var(--text-muted);
+		font-size: var(--fs-xs);
+		margin-bottom: var(--space-md);
+	}
+
+	.stack { display: grid; gap: var(--space-md); }
+	.row { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+	.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+
+	.stage {
+		padding: var(--space-xl);
+		background: var(--bg-root);
+		border: var(--border-width) dashed var(--border);
+		border-radius: var(--radius);
+		display: grid;
+		justify-items: center;
+		gap: var(--space-lg);
+	}
+
+	.card {
+		background: var(--bg-surface);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius);
+		padding: var(--space-xl);
+		box-shadow: var(--shadow-md, none);
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-sm);
+		font: inherit;
+		font-size: var(--fs-sm);
+		font-weight: 500;
+		padding: 8px 16px;
+		border-radius: var(--radius-sm);
+		border: var(--border-width) solid var(--border);
+		background: var(--bg-surface);
+		color: var(--text-primary);
+		cursor: pointer;
+		box-shadow: var(--shadow-sm, none);
+		transition: border-color var(--transition-fast);
+	}
+
+	.btn:hover { border-color: var(--text-accent); }
+	.btn-primary { background: var(--text-accent); color: var(--on-accent); border-color: var(--text-accent); }
+	.btn-danger { color: var(--err); border-color: var(--err); }
+
+	.label-row {
+		display: flex;
+		justify-content: space-between;
+		font-size: var(--fs-xs);
+		color: var(--text-muted);
+		margin-bottom: var(--space-xs);
+	}
+
+	@media (max-width: 640px) {
+		body { padding: var(--space-xl) var(--space-lg); }
+		.grid-2 { grid-template-columns: 1fr; }
+	}
+</style>
+</head>
+<body>
+<div class="container">
+
+	<h1>Components</h1>
+	<p class="subtitle">Shared feedback + overlay components. Token-only, no JavaScript. Dark mode follows your OS setting.</p>
+
+	<!-- Alerts -->
+	<section>
+		<h2>Alerts</h2>
+		<div class="stack">
+			<div class="alert" role="status">
+				<strong class="alert-title">Heads up</strong>
+				<p>Scheduled maintenance on Sunday 02:00–04:00 UTC.</p>
+			</div>
+			<div class="alert alert-ok" role="status">
+				<strong class="alert-title">Deployed</strong>
+				<p>v2.14.0 is live in all regions.</p>
+			</div>
+			<div class="alert alert-warn" role="alert">
+				<strong class="alert-title">Approaching limit</strong>
+				<p>You've used 87% of this month's API quota.</p>
+			</div>
+			<div class="alert alert-err" role="alert">
+				<strong class="alert-title">Payment failed</strong>
+				<p>Card ending 4242 was declined. Update billing to avoid interruption.</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Toasts -->
+	<section>
+		<h2>Toasts</h2>
+		<p class="note">Static stack below. The button opens a live toast via <code>popover</code>; × closes it.</p>
+		<div class="stage">
+			<div class="toast toast-ok">
+				<div class="toast-body"><span class="toast-title">Saved</span><span class="toast-msg">Your changes are live.</span></div>
+				<button class="toast-close" aria-label="Dismiss">×</button>
+			</div>
+			<div class="toast toast-warn">
+				<div class="toast-body"><span class="toast-title">Sync delayed</span><span class="toast-msg">Retrying in 30s.</span></div>
+				<button class="toast-close" aria-label="Dismiss">×</button>
+			</div>
+			<div class="toast toast-err">
+				<div class="toast-body"><span class="toast-title">Upload failed</span><span class="toast-msg">report.csv exceeds 10 MB.</span></div>
+				<button class="toast-close" aria-label="Dismiss">×</button>
+			</div>
+			<button class="btn" popovertarget="live-toast" popovertargetaction="show">Show live toast</button>
+		</div>
+		<div class="toast toast-ok" id="live-toast" popover="manual" role="status">
+			<div class="toast-body"><span class="toast-title">Invite sent</span><span class="toast-msg">sam@example.com will get an email shortly.</span></div>
+			<button class="toast-close" popovertarget="live-toast" popovertargetaction="hide" aria-label="Dismiss">×</button>
+		</div>
+	</section>
+
+	<!-- Empty state -->
+	<section>
+		<h2>Empty State</h2>
+		<div class="empty">
+			<div class="empty-icon" aria-hidden="true">◇</div>
+			<div class="empty-title">No projects yet</div>
+			<p>Projects group your environments, keys and deployments. Create one to get started.</p>
+			<div class="empty-actions"><button class="btn btn-primary">New project</button></div>
+		</div>
+	</section>
+
+	<!-- Skeleton -->
+	<section>
+		<h2>Skeleton</h2>
+		<div class="grid-2">
+			<div class="card">
+				<div class="row" style="margin-bottom: var(--space-lg)">
+					<span class="skeleton skeleton-avatar"></span>
+					<div style="flex: 1">
+						<span class="skeleton skeleton-text" style="width: 50%"></span>
+						<span class="skeleton skeleton-text" style="width: 30%"></span>
+					</div>
+				</div>
+				<span class="skeleton skeleton-text"></span>
+				<span class="skeleton skeleton-text"></span>
+				<span class="skeleton skeleton-text" style="width: 70%"></span>
+			</div>
+			<div class="card">
+				<span class="skeleton skeleton-title" style="margin-bottom: var(--space-lg)"></span>
+				<span class="skeleton skeleton-block"></span>
+			</div>
+		</div>
+	</section>
+
+	<!-- Progress & spinner -->
+	<section>
+		<h2>Progress &amp; Spinner</h2>
+		<div class="stack">
+			<div>
+				<div class="label-row"><span>Storage</span><span>42%</span></div>
+				<progress class="progress" value="42" max="100">42%</progress>
+			</div>
+			<div>
+				<div class="label-row"><span>Build</span><span>100%</span></div>
+				<progress class="progress progress-ok" value="100" max="100">100%</progress>
+			</div>
+			<div>
+				<div class="label-row"><span>Quota</span><span>87%</span></div>
+				<progress class="progress progress-warn" value="87" max="100">87%</progress>
+			</div>
+			<div>
+				<div class="label-row"><span>Importing…</span><span>indeterminate</span></div>
+				<progress class="progress">Loading</progress>
+			</div>
+			<div class="row">
+				<span class="spinner" aria-label="Loading"></span>
+				<span class="spinner" style="color: var(--text-accent); font-size: 24px" aria-label="Loading"></span>
+				<button class="btn" disabled><span class="spinner"></span> Saving…</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- Modal -->
+	<section>
+		<h2>Modal</h2>
+		<p class="note">Static preview below. Buttons open the real thing — Esc or click outside closes.</p>
+		<div class="stage">
+			<div class="modal" aria-hidden="true">
+				<div class="modal-header">
+					<h3 class="modal-title">Delete project?</h3>
+					<button class="overlay-close" tabindex="-1">×</button>
+				</div>
+				<div class="modal-body">
+					<p>This permanently deletes <strong>acme-web</strong> and its 3 environments. This can't be undone.</p>
+				</div>
+				<div class="modal-footer">
+					<button class="btn" tabindex="-1">Cancel</button>
+					<button class="btn btn-danger" tabindex="-1">Delete</button>
+				</div>
+			</div>
+			<div class="row">
+				<button class="btn" popovertarget="demo-modal">Open modal</button>
+				<button class="btn" popovertarget="demo-drawer">Open drawer</button>
+			</div>
+		</div>
+
+		<dialog class="modal" id="demo-modal" popover aria-labelledby="demo-modal-title">
+			<div class="modal-header">
+				<h3 class="modal-title" id="demo-modal-title">Delete project?</h3>
+				<button class="overlay-close" popovertarget="demo-modal" popovertargetaction="hide" aria-label="Close">×</button>
+			</div>
+			<div class="modal-body">
+				<p>This permanently deletes <strong>acme-web</strong> and its 3 environments. This can't be undone.</p>
+			</div>
+			<div class="modal-footer">
+				<button class="btn" popovertarget="demo-modal" popovertargetaction="hide">Cancel</button>
+				<button class="btn btn-danger" popovertarget="demo-modal" popovertargetaction="hide">Delete</button>
+			</div>
+		</dialog>
+
+		<aside class="drawer" id="demo-drawer" popover aria-labelledby="demo-drawer-title">
+			<div class="modal-header">
+				<h3 class="modal-title" id="demo-drawer-title">Filters</h3>
+				<button class="overlay-close" popovertarget="demo-drawer" popovertargetaction="hide" aria-label="Close">×</button>
+			</div>
+			<div class="modal-body">
+				<p>Drawers share modal header/body/footer parts and slide in from the right.</p>
+				<div class="stack">
+					<span class="skeleton skeleton-text"></span>
+					<span class="skeleton skeleton-text" style="width: 80%"></span>
+					<span class="skeleton skeleton-text" style="width: 60%"></span>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button class="btn" popovertarget="demo-drawer" popovertargetaction="hide">Reset</button>
+				<button class="btn btn-primary" popovertarget="demo-drawer" popovertargetaction="hide">Apply</button>
+			</div>
+		</aside>
+	</section>
+
+	<!-- Command palette -->
+	<section>
+		<h2>Command Palette</h2>
+		<p class="note">Shell only — filtering and the ⌘K binding need JS.</p>
+		<div class="stage">
+			<div class="cmdk" aria-hidden="true" style="width: 100%; max-width: 560px">
+				<input class="cmdk-input" placeholder="Type a command or search…" tabindex="-1">
+				<ul class="cmdk-list">
+					<li class="cmdk-group">Navigation</li>
+					<li><a class="menu-item" aria-selected="true" tabindex="-1">Go to dashboard <span class="kbd">G D</span></a></li>
+					<li><a class="menu-item" tabindex="-1">Go to settings <span class="kbd">G S</span></a></li>
+					<li class="cmdk-group">Actions</li>
+					<li><a class="menu-item" tabindex="-1">New project <span class="kbd">N</span></a></li>
+					<li><a class="menu-item" tabindex="-1">Invite teammate</a></li>
+					<li><a class="menu-item menu-item-danger" tabindex="-1">Sign out</a></li>
+				</ul>
+				<div class="cmdk-footer"><span><span class="kbd">↑</span> <span class="kbd">↓</span> navigate</span><span><span class="kbd">↵</span> select</span><span><span class="kbd">esc</span> close</span></div>
+			</div>
+			<button class="btn" popovertarget="demo-cmdk">Open palette <span class="kbd">⌘K</span></button>
+		</div>
+
+		<div class="cmdk" id="demo-cmdk" popover role="dialog" aria-label="Command palette">
+			<input class="cmdk-input" placeholder="Type a command or search…" autofocus>
+			<ul class="cmdk-list">
+				<li class="cmdk-group">Navigation</li>
+				<li><a class="menu-item" href="#">Go to dashboard <span class="kbd">G D</span></a></li>
+				<li><a class="menu-item" href="#">Go to settings <span class="kbd">G S</span></a></li>
+				<li class="cmdk-group">Actions</li>
+				<li><a class="menu-item" href="#">New project <span class="kbd">N</span></a></li>
+				<li><a class="menu-item" href="#">Invite teammate</a></li>
+				<li><a class="menu-item menu-item-danger" href="#">Sign out</a></li>
+			</ul>
+			<div class="cmdk-footer"><span><span class="kbd">↑</span> <span class="kbd">↓</span> navigate</span><span><span class="kbd">↵</span> select</span><span><span class="kbd">esc</span> close</span></div>
+		</div>
+	</section>
+
+	<!-- Menu + tooltip -->
+	<section>
+		<h2>Menu, Tooltip &amp; Kbd</h2>
+		<div class="row" style="gap: var(--space-xl)">
+			<details class="menu">
+				<summary class="btn">Actions ▾</summary>
+				<div class="menu-list">
+					<a class="menu-item" href="#">Edit <span class="kbd">E</span></a>
+					<a class="menu-item" href="#">Duplicate <span class="kbd">⌘D</span></a>
+					<a class="menu-item" href="#">Archive</a>
+					<hr class="menu-sep">
+					<a class="menu-item menu-item-danger" href="#">Delete <span class="kbd">⌫</span></a>
+				</div>
+			</details>
+			<button class="btn" data-tooltip="Copy to clipboard">Hover me</button>
+			<button class="btn" data-tooltip="Below instead" data-tooltip-pos="bottom">Tooltip bottom</button>
+			<span style="font-size: var(--fs-sm); color: var(--text-muted)">Press <span class="kbd">⌘</span> <span class="kbd">K</span> to search</span>
+		</div>
+	</section>
+
+</div>
+</body>
+</html>

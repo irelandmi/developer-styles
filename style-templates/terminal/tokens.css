@@ -16,6 +16,7 @@
 	--text-primary:  #5dcaa5;
 	--text-muted:    #0f6e56;
 	--text-accent:   #1d9e75;
+	--on-accent:     #060e0a;
 
 	/* ── Color: semantic ── */
 	--ok:            #5dcaa5;
@@ -26,6 +27,7 @@
 	/* ── Color: translucent overlays ── */
 	--overlay-ok:    rgba(29, 158, 117, 0.15);
 	--overlay-err:   rgba(226, 75, 74, 0.10);
+	--overlay-warn:  rgba(239, 159, 39, 0.10);
 	--overlay-glow:  rgba(93, 202, 165, 0.25);
 
 	/* ── Typography ── */

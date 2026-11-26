@@ -1,0 +1,298 @@
+/* ─── Overlays ──────────────────────────────────────────────────
+   Modal, drawer, command palette, menu, tooltip, kbd.
+   Theme-agnostic and JS-free: modals/drawers/palettes use the
+   native popover attribute (Esc + click-outside close for free),
+   menus use <details>, tooltips are pure CSS.
+   ────────────────────────────────────────────────────────────── */
+
+/* ═══ Shared surface ═══ */
+
+.modal,
+.drawer,
+.cmdk,
+.menu-list {
+	background: var(--bg-elevated);
+	color: var(--text-primary);
+	border: var(--border-width) solid var(--border);
+	box-shadow: var(--shadow-lg, none);
+	font-family: inherit;
+	font-size: var(--fs-sm);
+}
+
+.modal::backdrop,
+.drawer::backdrop,
+.cmdk::backdrop {
+	background: color-mix(in srgb, var(--bg-root) 60%, transparent);
+	backdrop-filter: blur(2px);
+}
+
+/* ═══ Modal ═══
+   <button popovertarget="m">Open</button>
+   <dialog class="modal" id="m" popover> … </dialog>
+*/
+
+.modal {
+	width: min(480px, calc(100vw - 2 * var(--space-xl)));
+	max-height: calc(100vh - 2 * var(--space-3xl));
+	padding: 0;
+	border-radius: var(--radius);
+	overflow: auto;
+}
+
+.modal-header,
+.modal-body,
+.modal-footer {
+	padding: var(--space-lg) var(--space-xl);
+}
+
+.modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-md);
+	border-bottom: var(--border-width) solid var(--border);
+}
+
+.modal-title {
+	margin: 0;
+	font-size: var(--fs-base);
+	font-weight: 600;
+}
+
+.modal-body { color: var(--text-muted); line-height: 1.5; }
+.modal-body p { margin: 0 0 var(--space-md); }
+.modal-body p:last-child { margin-bottom: 0; }
+
+.modal-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--space-sm);
+	border-top: var(--border-width) solid var(--border);
+}
+
+.overlay-close {
+	background: none;
+	border: none;
+	padding: 0 var(--space-xs);
+	color: var(--text-muted);
+	font: inherit;
+	font-size: var(--fs-lg);
+	line-height: 1;
+	cursor: pointer;
+}
+
+.overlay-close:hover { color: var(--text-primary); }
+
+/* ═══ Drawer ═══
+   <aside class="drawer" id="d" popover> … </aside>
+*/
+
+.drawer {
+	inset: 0 0 0 auto;
+	margin: 0;
+	width: min(400px, 100vw);
+	height: 100vh;
+	max-height: none;
+	padding: 0;
+	border-width: 0 0 0 var(--border-width);
+	display: none;
+	flex-direction: column;
+}
+
+.drawer:popover-open { display: flex; }
+.drawer .modal-body { flex: 1; overflow: auto; }
+
+/* ═══ Command palette ═══
+   Static list — filtering and ⌘K binding need JS; this is the shell.
+*/
+
+.cmdk {
+	top: 15vh;
+	margin: 0 auto;
+	width: min(560px, calc(100vw - 2 * var(--space-xl)));
+	padding: 0;
+	border-radius: var(--radius);
+	overflow: hidden;
+}
+
+.cmdk-input {
+	width: 100%;
+	padding: var(--space-lg) var(--space-xl);
+	border: none;
+	border-bottom: var(--border-width) solid var(--border);
+	background: transparent;
+	color: var(--text-primary);
+	font: inherit;
+	font-size: var(--fs-base);
+	outline: none;
+}
+
+.cmdk-input::placeholder { color: var(--text-muted); }
+
+.cmdk-list {
+	max-height: 320px;
+	overflow: auto;
+	padding: var(--space-sm);
+	margin: 0;
+	list-style: none;
+}
+
+.cmdk-group {
+	padding: var(--space-sm) var(--space-md) var(--space-xs);
+	color: var(--text-muted);
+	font-size: var(--fs-xs);
+	text-transform: uppercase;
+	letter-spacing: var(--ls-wider);
+}
+
+.cmdk-footer {
+	display: flex;
+	gap: var(--space-lg);
+	padding: var(--space-sm) var(--space-xl);
+	border-top: var(--border-width) solid var(--border);
+	color: var(--text-muted);
+	font-size: var(--fs-xs);
+}
+
+/* ═══ Menu items (shared by cmdk + menu) ═══ */
+
+.menu-item {
+	display: flex;
+	align-items: center;
+	gap: var(--space-md);
+	width: 100%;
+	padding: var(--space-sm) var(--space-md);
+	border: none;
+	border-radius: var(--radius-sm);
+	background: none;
+	color: var(--text-primary);
+	font: inherit;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.menu-item:hover,
+.menu-item:focus-visible,
+.menu-item[aria-selected="true"] {
+	background: var(--overlay-glow);
+	outline: none;
+}
+
+.menu-item .kbd { margin-left: auto; }
+.menu-item-danger { color: var(--err); }
+.menu-item-danger:hover { background: var(--overlay-err); }
+
+.menu-sep {
+	height: var(--border-width);
+	margin: var(--space-xs) 0;
+	background: var(--border);
+	border: none;
+}
+
+/* ═══ Menu (dropdown) ═══
+   <details class="menu">
+     <summary class="…your button…">Actions</summary>
+     <div class="menu-list"> <a class="menu-item">…</a> </div>
+   </details>
+*/
+
+.menu {
+	position: relative;
+	display: inline-block;
+}
+
+.menu > summary { list-style: none; }
+.menu > summary::-webkit-details-marker { display: none; }
+
+.menu-list {
+	position: absolute;
+	top: calc(100% + var(--space-xs));
+	left: 0;
+	z-index: 50;
+	min-width: 200px;
+	padding: var(--space-xs);
+	border-radius: var(--radius-sm);
+}
+
+.menu-end .menu-list { left: auto; right: 0; }
+
+/* ═══ Tooltip ═══
+   <button data-tooltip="Copy to clipboard">…</button>
+   Add data-tooltip-pos="bottom" to flip.
+*/
+
+[data-tooltip] { position: relative; }
+
+[data-tooltip]::after {
+	content: attr(data-tooltip);
+	position: absolute;
+	bottom: calc(100% + 6px);
+	left: 50%;
+	z-index: 60;
+	padding: var(--space-xs) var(--space-sm);
+	border-radius: var(--radius-sm);
+	background: var(--text-primary);
+	color: var(--bg-surface);
+	font-family: var(--font-sans, var(--font-mono));
+	font-size: var(--fs-xs);
+	font-weight: 500;
+	letter-spacing: normal;
+	text-transform: none;
+	text-shadow: none;
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+	transform: translate(-50%, 2px);
+	transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+[data-tooltip-pos="bottom"]::after {
+	bottom: auto;
+	top: calc(100% + 6px);
+	transform: translate(-50%, -2px);
+}
+
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+	opacity: 1;
+	transform: translate(-50%, 0);
+}
+
+/* ═══ Kbd ═══ */
+
+.kbd {
+	display: inline-block;
+	min-width: 1.6em;
+	padding: 1px 5px;
+	border: var(--border-width) solid var(--border);
+	border-bottom-width: 2px;
+	border-radius: var(--radius-sm);
+	background: var(--bg-surface);
+	color: var(--text-muted);
+	font-family: var(--font-mono);
+	font-size: var(--fs-2xs);
+	line-height: 1.5;
+	text-align: center;
+}
+
+/* ═══ Entry animation (progressive) ═══ */
+
+@media (prefers-reduced-motion: no-preference) {
+	.modal:popover-open,
+	.cmdk:popover-open {
+		animation: overlay-pop var(--transition) ease-out;
+	}
+
+	.drawer:popover-open {
+		animation: drawer-in var(--transition) ease-out;
+	}
+}
+
+@keyframes overlay-pop {
+	from { opacity: 0; transform: scale(0.97); }
+}
+
+@keyframes drawer-in {
+	from { transform: translateX(100%); }
+}
