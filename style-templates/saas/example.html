@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaaS Theme Preview</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+
+	body {
+		font-family: var(--font-sans);
+		font-size: var(--fs-base);
+		background: var(--bg-root);
+		color: var(--text-primary);
+		padding: var(--space-3xl) var(--space-2xl);
+		line-height: 1.5;
+	}
+
+	.container {
+		max-width: 900px;
+		margin: 0 auto;
+	}
+
+	section { margin-bottom: var(--space-2xl); }
+
+	h1 {
+		font-size: 28px;
+		font-weight: 700;
+		margin-bottom: var(--space-xs);
+	}
+
+	h2 {
+		font-size: var(--fs-sm);
+		font-weight: 600;
+		color: var(--text-muted);
+		text-transform: uppercase;
+		letter-spacing: var(--ls-wider);
+		margin-bottom: var(--space-md);
+	}
+
+	.subtitle {
+		color: var(--text-muted);
+		font-size: var(--fs-sm);
+		margin-bottom: var(--space-xl);
+	}
+
+	/* ── Colors ── */
+	.color-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+		gap: var(--space-sm);
+	}
+
+	.color-card {
+		background: var(--bg-surface);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-sm);
+		overflow: hidden;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.color-card-swatch { height: 48px; }
+	.color-card-label {
+		padding: var(--space-sm);
+		font-size: var(--fs-xs);
+		color: var(--text-muted);
+	}
+
+	/* ── Buttons ── */
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-sm);
+		font-family: inherit;
+		font-size: var(--fs-sm);
+		font-weight: 500;
+		padding: 10px 20px;
+		border-radius: var(--radius-sm);
+		border: var(--border-width) solid var(--border);
+		background: var(--bg-surface);
+		color: var(--text-primary);
+		cursor: pointer;
+		transition: all var(--transition-fast);
+		box-shadow: var(--shadow-sm);
+	}
+
+	.btn:hover {
+		border-color: var(--text-accent);
+		box-shadow: var(--shadow-md);
+	}
+
+	.btn-primary {
+		background: var(--text-accent);
+		color: #fff;
+		border-color: var(--text-accent);
+	}
+
+	.btn-primary:hover {
+		opacity: 0.9;
+	}
+
+	.btn-danger {
+		color: var(--err);
+		border-color: var(--err);
+	}
+
+	.btn:disabled {
+		opacity: 0.4;
+		cursor: default;
+	}
+
+	/* ── Inputs ── */
+	.input {
+		font-family: inherit;
+		font-size: var(--fs-sm);
+		padding: 10px var(--space-md);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--bg-surface);
+		color: var(--text-primary);
+		outline: none;
+		transition: border-color var(--transition-fast);
+		width: 100%;
+		max-width: 320px;
+	}
+
+	.input:focus { border-color: var(--text-accent); }
+	.input::placeholder { color: var(--text-muted); }
+
+	.input-label {
+		display: block;
+		font-size: var(--fs-xs);
+		font-weight: 500;
+		color: var(--text-muted);
+		margin-bottom: var(--space-xs);
+	}
+
+	/* ── Cards ── */
+	.card {
+		background: var(--bg-surface);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius);
+		padding: var(--space-xl);
+		box-shadow: var(--shadow-md);
+	}
+
+	.card-title {
+		font-size: var(--fs-sm);
+		font-weight: 500;
+		color: var(--text-muted);
+		margin-bottom: var(--space-sm);
+	}
+
+	.card-value {
+		font-size: 28px;
+		font-weight: 700;
+	}
+
+	.card-delta {
+		font-size: var(--fs-xs);
+		margin-top: var(--space-xs);
+	}
+
+	.card-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--space-lg);
+	}
+
+	/* ── Table ── */
+	.table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--fs-sm);
+		background: var(--bg-surface);
+		border-radius: var(--radius);
+		overflow: hidden;
+		box-shadow: var(--shadow-md);
+	}
+
+	.table th {
+		text-align: left;
+		padding: var(--space-md) var(--space-lg);
+		font-weight: 500;
+		color: var(--text-muted);
+		font-size: var(--fs-xs);
+		text-transform: uppercase;
+		letter-spacing: var(--ls-wider);
+		border-bottom: var(--border-width) solid var(--border);
+		background: var(--bg-root);
+	}
+
+	.table td {
+		padding: var(--space-md) var(--space-lg);
+		border-bottom: var(--border-width) solid var(--border);
+	}
+
+	.table tr:last-child td { border-bottom: none; }
+	.table tr:hover td { background: var(--bg-root); }
+
+	/* ── Badges ── */
+	.badge {
+		display: inline-block;
+		font-size: var(--fs-xs);
+		font-weight: 500;
+		padding: 2px 10px;
+		border-radius: 999px;
+	}
+
+	.badge-ok  { background: var(--overlay-ok);  color: var(--ok); }
+	.badge-warn { background: rgba(245, 158, 11, 0.1); color: var(--warn); }
+	.badge-err { background: var(--overlay-err); color: var(--err); }
+
+	/* ── Tabs ── */
+	.tab-bar {
+		display: flex;
+		gap: var(--space-xs);
+		border-bottom: var(--border-width) solid var(--border);
+		margin-bottom: var(--space-lg);
+	}
+
+	.tab {
+		padding: var(--space-sm) var(--space-lg);
+		font-size: var(--fs-sm);
+		font-weight: 500;
+		color: var(--text-muted);
+		cursor: pointer;
+		border-bottom: 2px solid transparent;
+		transition: all var(--transition-fast);
+		margin-bottom: -1px;
+	}
+
+	.tab:hover { color: var(--text-primary); }
+	.tab-active {
+		color: var(--text-accent);
+		border-bottom-color: var(--text-accent);
+	}
+
+	/* ── Stat rows ── */
+	.stat-row {
+		display: flex;
+		justify-content: space-between;
+		padding: var(--space-sm) 0;
+		font-size: var(--fs-sm);
+		border-bottom: var(--border-width) solid var(--border);
+	}
+
+	.stat-row:last-child { border-bottom: none; }
+	.stat-label { color: var(--text-muted); }
+	.stat-val { font-weight: 600; }
+
+	/* ── Helpers ── */
+	.text-ok { color: var(--ok); }
+	.text-warn { color: var(--warn); }
+	.text-err { color: var(--err); }
+	.text-accent { color: var(--text-accent); }
+	.flex-row { display: flex; gap: var(--space-sm); align-items: center; }
+</style>
+</head>
+<body>
+<div class="container">
+
+	<h1>Dashboard</h1>
+	<p class="subtitle">SaaS theme preview — open this file in a browser to see the styles.</p>
+
+	<!-- Colors -->
+	<section>
+		<h2>Palette</h2>
+		<div class="color-grid">
+			<div class="color-card">
+				<div class="color-card-swatch" style="background: var(--bg-root)"></div>
+				<div class="color-card-label">--bg-root</div>
+			</div>
+			<div class="color-card">
+				<div class="color-card-swatch" style="background: var(--bg-surface)"></div>
+				<div class="color-card-label">--bg-surface</div>
+			</div>
+			<div class="color-card">
+				<div class="color-card-swatch" style="background: var(--text-primary)"></div>
+				<div class="color-card-label">--text-primary</div>
+			</div>
+			<div class="color-card">
+				<div class="color-card-swatch" style="background: var(--text-accent)"></div>
+				<div class="color-card-label">--text-accent</div>
+			</div>
+			<div class="color-card">
+				<div class="color-card-swatch" style="background: var(--ok)"></div>
+				<div class="color-card-label">--ok</div>
+			</div>
+			<div class="color-card">
+				<div class="color-card-swatch" style="background: var(--warn)"></div>
+				<div class="color-card-label">--warn</div>
+			</div>
+			<div class="color-card">
+				<div class="color-card-swatch" style="background: var(--err)"></div>
+				<div class="color-card-label">--err</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Tabs -->
+	<section>
+		<h2>Tabs</h2>
+		<div class="tab-bar">
+			<div class="tab tab-active">Overview</div>
+			<div class="tab">Analytics</div>
+			<div class="tab">Settings</div>
+		</div>
+	</section>
+
+	<!-- Buttons -->
+	<section>
+		<h2>Buttons</h2>
+		<div class="flex-row">
+			<button class="btn">Default</button>
+			<button class="btn btn-primary">Primary</button>
+			<button class="btn btn-danger">Danger</button>
+			<button class="btn" disabled>Disabled</button>
+		</div>
+	</section>
+
+	<!-- Inputs -->
+	<section>
+		<h2>Inputs</h2>
+		<div class="flex-row">
+			<div>
+				<label class="input-label">Email</label>
+				<input class="input" type="text" placeholder="you@example.com">
+			</div>
+			<div>
+				<label class="input-label">Search</label>
+				<input class="input" type="text" placeholder="Search...">
+			</div>
+		</div>
+	</section>
+
+	<!-- KPI Cards -->
+	<section>
+		<h2>Metrics</h2>
+		<div class="card-grid">
+			<div class="card">
+				<div class="card-title">Revenue</div>
+				<div class="card-value">$48,290</div>
+				<div class="card-delta text-ok">+12.5%</div>
+			</div>
+			<div class="card">
+				<div class="card-title">Users</div>
+				<div class="card-value">2,847</div>
+				<div class="card-delta text-ok">+8.1%</div>
+			</div>
+			<div class="card">
+				<div class="card-title">Churn</div>
+				<div class="card-value">3.2%</div>
+				<div class="card-delta text-err">+0.4%</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Table -->
+	<section>
+		<h2>Table</h2>
+		<table class="table">
+			<thead>
+				<tr>
+					<th>Customer</th>
+					<th>Plan</th>
+					<th>Status</th>
+					<th>MRR</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>Acme Corp</td>
+					<td>Enterprise</td>
+					<td><span class="badge badge-ok">Active</span></td>
+					<td>$2,400</td>
+				</tr>
+				<tr>
+					<td>Globex Inc</td>
+					<td>Pro</td>
+					<td><span class="badge badge-ok">Active</span></td>
+					<td>$890</td>
+				</tr>
+				<tr>
+					<td>Initech</td>
+					<td>Pro</td>
+					<td><span class="badge badge-warn">Trial</span></td>
+					<td>$0</td>
+				</tr>
+				<tr>
+					<td>Umbrella Ltd</td>
+					<td>Starter</td>
+					<td><span class="badge badge-err">Churned</span></td>
+					<td>$0</td>
+				</tr>
+			</tbody>
+		</table>
+	</section>
+
+	<!-- Data Table -->
+	<section>
+		<h2>Data Table</h2>
+		<div style="overflow-x: auto;">
+			<table class="table">
+				<thead>
+					<tr>
+						<th>Invoice</th>
+						<th>Customer</th>
+						<th>Email</th>
+						<th>Plan</th>
+						<th>Amount</th>
+						<th>Status</th>
+						<th>Date</th>
+						<th>Method</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td style="color: var(--text-accent)">INV-2024-001</td>
+						<td>Acme Corp</td>
+						<td style="color: var(--text-muted)">billing@acme.co</td>
+						<td>Enterprise</td>
+						<td>$2,400.00</td>
+						<td><span class="badge badge-ok">Paid</span></td>
+						<td>Jun 1, 2026</td>
+						<td>Visa *4242</td>
+					</tr>
+					<tr>
+						<td style="color: var(--text-accent)">INV-2024-002</td>
+						<td>Globex Inc</td>
+						<td style="color: var(--text-muted)">ap@globex.com</td>
+						<td>Pro</td>
+						<td>$890.00</td>
+						<td><span class="badge badge-ok">Paid</span></td>
+						<td>Jun 1, 2026</td>
+						<td>ACH *7891</td>
+					</tr>
+					<tr>
+						<td style="color: var(--text-accent)">INV-2024-003</td>
+						<td>Stark Industries</td>
+						<td style="color: var(--text-muted)">finance@stark.io</td>
+						<td>Enterprise</td>
+						<td>$4,800.00</td>
+						<td><span class="badge badge-ok">Paid</span></td>
+						<td>Jun 1, 2026</td>
+						<td>Wire Transfer</td>
+					</tr>
+					<tr>
+						<td style="color: var(--text-accent)">INV-2024-004</td>
+						<td>Initech</td>
+						<td style="color: var(--text-muted)">peter@initech.com</td>
+						<td>Pro</td>
+						<td>$890.00</td>
+						<td><span class="badge badge-warn">Pending</span></td>
+						<td>Jun 3, 2026</td>
+						<td>Visa *1234</td>
+					</tr>
+					<tr>
+						<td style="color: var(--text-accent)">INV-2024-005</td>
+						<td>Wayne Enterprises</td>
+						<td style="color: var(--text-muted)">billing@wayne.com</td>
+						<td>Enterprise</td>
+						<td>$2,400.00</td>
+						<td><span class="badge badge-ok">Paid</span></td>
+						<td>Jun 1, 2026</td>
+						<td>Amex *5678</td>
+					</tr>
+					<tr>
+						<td style="color: var(--text-accent)">INV-2024-006</td>
+						<td>Umbrella Ltd</td>
+						<td style="color: var(--text-muted)">ar@umbrella.net</td>
+						<td>Starter</td>
+						<td>$29.00</td>
+						<td><span class="badge badge-err">Failed</span></td>
+						<td>Jun 5, 2026</td>
+						<td>Visa *9012</td>
+					</tr>
+					<tr>
+						<td style="color: var(--text-accent)">INV-2024-007</td>
+						<td>Hooli</td>
+						<td style="color: var(--text-muted)">gavin@hooli.xyz</td>
+						<td>Pro</td>
+						<td>$890.00</td>
+						<td><span class="badge badge-ok">Paid</span></td>
+						<td>Jun 1, 2026</td>
+						<td>Mastercard *3456</td>
+					</tr>
+					<tr>
+						<td style="color: var(--text-accent)">INV-2024-008</td>
+						<td>Pied Piper</td>
+						<td style="color: var(--text-muted)">richard@piedpiper.com</td>
+						<td>Starter</td>
+						<td>$29.00</td>
+						<td><span class="badge badge-ok">Paid</span></td>
+						<td>Jun 2, 2026</td>
+						<td>Visa *7890</td>
+					</tr>
+					<tr>
+						<td style="color: var(--text-accent)">INV-2024-009</td>
+						<td>Oscorp</td>
+						<td style="color: var(--text-muted)">norman@oscorp.com</td>
+						<td>Enterprise</td>
+						<td>$2,400.00</td>
+						<td><span class="badge badge-warn">Pending</span></td>
+						<td>Jun 4, 2026</td>
+						<td>ACH *2345</td>
+					</tr>
+					<tr>
+						<td style="color: var(--text-accent)">INV-2024-010</td>
+						<td>Cyberdyne</td>
+						<td style="color: var(--text-muted)">miles@cyberdyne.ai</td>
+						<td>Pro</td>
+						<td>$890.00</td>
+						<td><span class="badge badge-err">Overdue</span></td>
+						<td>May 15, 2026</td>
+						<td>Visa *6789</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<!-- Panel with stats -->
+	<section>
+		<h2>Stats Panel</h2>
+		<div class="card">
+			<div class="card-title">Plan Usage</div>
+			<div class="stat-row">
+				<span class="stat-label">API Calls</span>
+				<span class="stat-val">84,291 / 100,000</span>
+			</div>
+			<div class="stat-row">
+				<span class="stat-label">Storage</span>
+				<span class="stat-val">4.2 GB / 10 GB</span>
+			</div>
+			<div class="stat-row">
+				<span class="stat-label">Team Members</span>
+				<span class="stat-val">8 / 15</span>
+			</div>
+			<div class="stat-row">
+				<span class="stat-label">Webhooks</span>
+				<span class="stat-val">3 / 5</span>
+			</div>
+		</div>
+	</section>
+
+</div>
+</body>
+</html>

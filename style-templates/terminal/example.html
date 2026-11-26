@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminal Theme Preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="utilities.css">
+<link rel="stylesheet" href="charts.css">
+<style>
+	section { margin-bottom: var(--space-3xl); }
+	h2 {
+		font-size: var(--fs-sm);
+		color: var(--text-muted);
+		letter-spacing: var(--ls-wider);
+		text-transform: uppercase;
+		margin: 0 0 var(--space-md);
+		font-weight: normal;
+	}
+	.preview-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-md);
+	}
+	.color-row {
+		display: flex;
+		align-items: center;
+		gap: var(--space-md);
+		font-size: var(--fs-sm);
+		padding: var(--space-xs) 0;
+	}
+	.color-swatch {
+		width: 24px;
+		height: 24px;
+		border: var(--border-width) solid var(--border);
+	}
+</style>
+</head>
+<body>
+<div class="term">
+
+	<!-- Header -->
+	<div class="term-header">
+		<span>TERMINAL THEME PREVIEW</span>
+		<div class="term-header-right">
+			<span class="text-ok">ONLINE</span>
+			<span class="blink">_</span>
+		</div>
+	</div>
+
+	<!-- Colors -->
+	<section>
+		<h2>Color Palette</h2>
+		<div class="preview-grid">
+			<div>
+				<div class="color-row">
+					<div class="color-swatch" style="background: var(--bg-root)"></div>
+					<span class="text-muted">--bg-root</span>
+				</div>
+				<div class="color-row">
+					<div class="color-swatch" style="background: var(--bg-surface)"></div>
+					<span class="text-muted">--bg-surface</span>
+				</div>
+				<div class="color-row">
+					<div class="color-swatch" style="background: var(--bg-elevated)"></div>
+					<span class="text-muted">--bg-elevated</span>
+				</div>
+				<div class="color-row">
+					<div class="color-swatch" style="background: var(--border)"></div>
+					<span class="text-muted">--border</span>
+				</div>
+			</div>
+			<div>
+				<div class="color-row">
+					<div class="color-swatch" style="background: var(--text-primary)"></div>
+					<span class="text-muted">--text-primary</span>
+				</div>
+				<div class="color-row">
+					<div class="color-swatch" style="background: var(--text-accent)"></div>
+					<span class="text-muted">--text-accent</span>
+				</div>
+				<div class="color-row">
+					<div class="color-swatch" style="background: var(--ok)"></div>
+					<span class="text-muted">--ok</span>
+				</div>
+				<div class="color-row">
+					<div class="color-swatch" style="background: var(--warn)"></div>
+					<span class="text-muted">--warn</span>
+				</div>
+				<div class="color-row">
+					<div class="color-swatch" style="background: var(--err)"></div>
+					<span class="text-muted">--err</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Tabs -->
+	<section>
+		<h2>Tabs</h2>
+		<div class="tab-bar">
+			<div class="tab tab-active">OVERVIEW</div>
+			<div class="tab">LOGS</div>
+			<div class="tab">METRICS</div>
+			<div class="tab tab-add">+</div>
+		</div>
+	</section>
+
+	<!-- Buttons -->
+	<section>
+		<h2>Buttons</h2>
+		<div style="display: flex; gap: var(--space-md); align-items: center;">
+			<button class="btn">DEFAULT</button>
+			<button class="btn btn-action">ACTION</button>
+			<button class="btn" disabled>DISABLED</button>
+		</div>
+	</section>
+
+	<!-- Input -->
+	<section>
+		<h2>Inputs</h2>
+		<div style="display: flex; gap: var(--space-md);">
+			<input class="input" type="text" placeholder="query...">
+			<select class="input">
+				<option>SELECT</option>
+				<option>OPTION A</option>
+				<option>OPTION B</option>
+			</select>
+		</div>
+	</section>
+
+	<!-- KPI Cards -->
+	<section>
+		<h2>KPI Cards</h2>
+		<div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+			<div class="kpi-card">
+				<div class="kpi-label">UPTIME</div>
+				<div class="kpi-value">99.97%</div>
+				<div class="kpi-delta text-ok">+0.02%</div>
+			</div>
+			<div class="kpi-card">
+				<div class="kpi-label">LATENCY</div>
+				<div class="kpi-value">12ms</div>
+				<div class="kpi-delta text-ok">-3ms</div>
+			</div>
+			<div class="kpi-card">
+				<div class="kpi-label">ERRORS</div>
+				<div class="kpi-value">7</div>
+				<div class="kpi-delta text-err">+4</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Table -->
+	<section>
+		<h2>Table</h2>
+		<table class="table">
+			<thead>
+				<tr>
+					<th>SERVICE</th>
+					<th>STATUS</th>
+					<th>LATENCY</th>
+					<th>REQUESTS</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>api-gateway</td>
+					<td class="text-ok">HEALTHY</td>
+					<td>8ms</td>
+					<td>1,247,891</td>
+				</tr>
+				<tr>
+					<td>auth-service</td>
+					<td class="text-ok">HEALTHY</td>
+					<td>12ms</td>
+					<td>892,104</td>
+				</tr>
+				<tr>
+					<td>worker-pool</td>
+					<td class="text-warn">DEGRADED</td>
+					<td>340ms</td>
+					<td>45,221</td>
+				</tr>
+				<tr>
+					<td>cache-layer</td>
+					<td class="text-err">DOWN</td>
+					<td class="table-null">null</td>
+					<td>0</td>
+				</tr>
+			</tbody>
+		</table>
+	</section>
+
+	<!-- Data Table -->
+	<section>
+		<h2>Data Table</h2>
+		<div style="overflow-x: auto;">
+			<table class="table">
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>TIMESTAMP</th>
+						<th>METHOD</th>
+						<th>ENDPOINT</th>
+						<th>STATUS</th>
+						<th>DURATION</th>
+						<th>BYTES</th>
+						<th>REGION</th>
+						<th>USER AGENT</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td class="text-muted">a3f1c9</td>
+						<td>2026-06-07 14:02:31.042</td>
+						<td class="text-accent">GET</td>
+						<td>/api/v2/users</td>
+						<td class="text-ok">200</td>
+						<td>8ms</td>
+						<td>2,481</td>
+						<td>us-east-1</td>
+						<td>Mozilla/5.0 (Macintosh)</td>
+					</tr>
+					<tr>
+						<td class="text-muted">b7e2d4</td>
+						<td>2026-06-07 14:02:31.187</td>
+						<td class="text-accent">POST</td>
+						<td>/api/v2/events</td>
+						<td class="text-ok">201</td>
+						<td>23ms</td>
+						<td>512</td>
+						<td>eu-west-1</td>
+						<td>python-requests/2.31</td>
+					</tr>
+					<tr>
+						<td class="text-muted">c4a8f1</td>
+						<td>2026-06-07 14:02:31.294</td>
+						<td class="text-accent">GET</td>
+						<td>/api/v2/metrics?range=1h</td>
+						<td class="text-ok">200</td>
+						<td>142ms</td>
+						<td>18,720</td>
+						<td>us-west-2</td>
+						<td>curl/8.4.0</td>
+					</tr>
+					<tr>
+						<td class="text-muted">d9f3b2</td>
+						<td>2026-06-07 14:02:31.501</td>
+						<td class="text-accent">PUT</td>
+						<td>/api/v2/users/config</td>
+						<td class="text-warn">429</td>
+						<td>3ms</td>
+						<td>89</td>
+						<td>ap-south-1</td>
+						<td>Go-http-client/2.0</td>
+					</tr>
+					<tr>
+						<td class="text-muted">e1c7a5</td>
+						<td>2026-06-07 14:02:31.633</td>
+						<td class="text-accent">DELETE</td>
+						<td>/api/v2/sessions/expired</td>
+						<td class="text-ok">204</td>
+						<td>17ms</td>
+						<td>0</td>
+						<td>us-east-1</td>
+						<td>internal-cron/1.0</td>
+					</tr>
+					<tr>
+						<td class="text-muted">f5d9e8</td>
+						<td>2026-06-07 14:02:31.811</td>
+						<td class="text-accent">GET</td>
+						<td>/api/v2/healthcheck</td>
+						<td class="text-ok">200</td>
+						<td>1ms</td>
+						<td>42</td>
+						<td>eu-central-1</td>
+						<td>kube-probe/1.28</td>
+					</tr>
+					<tr>
+						<td class="text-muted">a2b4c6</td>
+						<td>2026-06-07 14:02:31.955</td>
+						<td class="text-accent">POST</td>
+						<td>/api/v2/auth/token</td>
+						<td class="text-err">500</td>
+						<td>2,104ms</td>
+						<td>218</td>
+						<td>us-west-2</td>
+						<td>Mozilla/5.0 (Windows)</td>
+					</tr>
+					<tr>
+						<td class="text-muted">g8h1j3</td>
+						<td>2026-06-07 14:02:32.010</td>
+						<td class="text-accent">GET</td>
+						<td>/api/v2/billing/invoices</td>
+						<td class="text-ok">200</td>
+						<td>67ms</td>
+						<td>9,104</td>
+						<td>eu-west-1</td>
+						<td>Mozilla/5.0 (iPhone)</td>
+					</tr>
+					<tr>
+						<td class="text-muted">k4m6n8</td>
+						<td>2026-06-07 14:02:32.142</td>
+						<td class="text-accent">PATCH</td>
+						<td>/api/v2/orgs/settings</td>
+						<td class="text-ok">200</td>
+						<td>31ms</td>
+						<td>1,204</td>
+						<td>ap-south-1</td>
+						<td>python-requests/2.31</td>
+					</tr>
+					<tr>
+						<td class="text-muted">p1q3r5</td>
+						<td>2026-06-07 14:02:32.287</td>
+						<td class="text-accent">GET</td>
+						<td>/api/v2/search?q=deploy</td>
+						<td class="text-warn">408</td>
+						<td>30,000ms</td>
+						<td class="table-null">null</td>
+						<td>us-east-1</td>
+						<td>Mozilla/5.0 (Linux)</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<!-- Panel -->
+	<section>
+		<h2>Panel</h2>
+		<div class="panel" style="height: auto;">
+			<div class="panel-title">
+				<span>SYSTEM LOG</span>
+				<span class="text-muted">LIVE</span>
+			</div>
+			<div class="log-feed">
+				<div class="log-line"><span class="ts-c">14:02:31</span> <span class="lvl-info">INFO</span>  Connection established</div>
+				<div class="log-line"><span class="ts-c">14:02:33</span> <span class="lvl-info">INFO</span>  Syncing state...</div>
+				<div class="log-line"><span class="ts-c">14:02:34</span> <span class="lvl-warn">WARN</span>  High memory usage: 87%</div>
+				<div class="log-line"><span class="ts-c">14:02:36</span> <span class="lvl-err">ERR</span>   Cache miss on /api/v2/users</div>
+				<div class="log-line"><span class="ts-c">14:02:38</span> <span class="lvl-info">INFO</span>  Retry successful</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Diff -->
+	<section>
+		<h2>Diff View</h2>
+		<div style="font-size: var(--fs-sm); line-height: 1.7;">
+			<div class="diff-line diff-header">
+				<span class="diff-gutter"></span>
+				<span class="diff-marker"> </span>
+				<span>--- a/config.toml</span>
+			</div>
+			<div class="diff-line diff-equal">
+				<span class="diff-gutter">12</span>
+				<span class="diff-marker"> </span>
+				<span>[server]</span>
+			</div>
+			<div class="diff-line diff-delete">
+				<span class="diff-gutter">13</span>
+				<span class="diff-marker">-</span>
+				<span>port = 3000</span>
+			</div>
+			<div class="diff-line diff-insert">
+				<span class="diff-gutter">13</span>
+				<span class="diff-marker">+</span>
+				<span>port = 8080</span>
+			</div>
+			<div class="diff-line diff-equal">
+				<span class="diff-gutter">14</span>
+				<span class="diff-marker"> </span>
+				<span>host = "0.0.0.0"</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- Stat rows -->
+	<section>
+		<h2>Stat Rows</h2>
+		<div style="max-width: 300px;">
+			<div class="stat-row">
+				<span class="stat-label">CPU</span>
+				<span class="stat-val">42%</span>
+			</div>
+			<div class="stat-row">
+				<span class="stat-label">MEMORY</span>
+				<span class="stat-val">2.1 GB</span>
+			</div>
+			<div class="stat-row">
+				<span class="stat-label">DISK</span>
+				<span class="stat-val">67%</span>
+			</div>
+			<div class="stat-row">
+				<span class="stat-label">NETWORK</span>
+				<span class="stat-val">14 Mbps</span>
+			</div>
+		</div>
+	</section>
+
+</div>
+</body>
+</html>
